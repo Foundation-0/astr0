@@ -1,0 +1,25 @@
+name: Exact transit ephemeris
+
+on:
+  pull_request:
+    paths:
+      - 'studies/exact-transit-ephemeris/**'
+      - '.github/workflows/exact-transit-ephemeris.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/exact-transit-ephemeris/**'
+      - '.github/workflows/exact-transit-ephemeris.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sh studies/exact-transit-ephemeris/check.sh
